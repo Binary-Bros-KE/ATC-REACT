@@ -18,7 +18,15 @@ const navLinks = [
     submenu: [
       { name: "All Courses", href: "/courses" },
       { name: "Our Instructors", href: "/tutors" },
+    ],
+  },
+  {
+    name: "Alumni",
+    href: "/alumni",
+    submenu: [
+      { name: "Alumni Directory", href: "/alumni" },
       { name: "Verify a Certificate", href: "/verify" },
+      { name: "Alumni Testimonials", href: "/testimonials" },
     ],
   },
   { name: "Blog", href: "/blog" },
@@ -94,7 +102,7 @@ export default function Navbar() {
             <div className="flex items-center gap-6 text-sm">
               <a href="https://arobiscatrainingsms.com/" target="_blank">Portal</a>
               <a href="https://arobiscagroup.com/" target="_blank">Buy Coffee</a> |
-              <a href="/testimonials">Alumni</a> |
+              <a href="/alumni">Alumni Directory</a> |
               <a href="/verify">Verify Certificate</a>
             </div>
           </div>
