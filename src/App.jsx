@@ -14,6 +14,7 @@ import ApplyNowPage from './pages/Contact/ApplyNowPage';
 import TutorsPage from './pages/Tutors/TutorsPage';
 import AlumniTestimonials from './pages/Alumni/AlumniTestimonials';
 import CoffeeLabPage from './pages/About/CoffeeLabPage';
+import VerifyCertificatePage from './pages/Verify/VerifyCertificatePage';
 
 export default function HomePage() {
   return (
@@ -31,6 +32,8 @@ export default function HomePage() {
         <Route path='/tutors' element={<TutorsPage />} />
         <Route path='/testimonials' element={<AlumniTestimonials />} />
         <Route path='/arobisca-lab' element={<CoffeeLabPage />} />
+        <Route path='/verify' element={<VerifyCertificatePage />} />
+        <Route path='/verify/:credentialId' element={<VerifyCertificatePage />} />
       </Routes>
       <Footer />
     </Router>
