@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
+import QRCode from "qrcode"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { motion } from "framer-motion"
-import { FiSearch, FiCheckCircle, FiClock, FiXCircle, FiAlertCircle, FiLoader, FiUser } from "react-icons/fi"
-import { RegistryHeader, CertificateThumbnail } from "../Alumni/RegistryUi"
+import { FiSearch, FiCheckCircle, FiClock, FiXCircle, FiAlertCircle, FiLoader, FiUser, FiShield } from "react-icons/fi"
+import { RegistryHeader, CertificateThumbnail, Avatar } from "../Alumni/RegistryUi"
 import { ID_PATTERN, REGISTRY_URL, formatDate } from "../Alumni/registryApi"
 
 const STATUS = {
@@ -52,7 +53,7 @@ export default function VerifyCertificatePage() {
         <div className="max-w-4xl mx-auto px-4 md:px-6 space-y-8">
           <div className="bg-white rounded-lg shadow-sm p-6 md:p-8">
             <h2 className="text-2xl font-semibold text-espresso mb-2">Is this Arobisca certificate genuine?</h2>
-            <p className="text-muted-foreground mb-5">Enter the credential ID printed on the certificate, or scan its QR code. The result comes straight from Arobisca Training Centre's records.</p>
+            <p className="text-muted-foreground mb-5">Enter the credential ID printed on the certificate, or scan its QR code.</p>
             <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3">
               <input value={input} onChange={event => setInput(event.target.value)} placeholder="e.g. ARB-2026-7K3F9Q" aria-label="Credential ID"
                 className="flex-1 min-w-0 px-4 py-3 border border-border rounded-lg uppercase tracking-wider focus:outline-none focus:border-gold" />
@@ -94,12 +95,18 @@ export default function VerifyCertificatePage() {
   )
 }
 
+// Band colours for the ID card, by credential status.
+const CARD_TONE = {
+  verified: { band: "from-espresso to-coffee", accent: "text-gold-dark", chip: "bg-gold/10 border-gold/30", foot: "bg-gold/10 text-coffee" },
+  pending: { band: "from-amber-700 to-amber-500", accent: "text-amber-700", chip: "bg-amber-50 border-amber-200", foot: "bg-amber-50 text-amber-800" },
+  revoked: { band: "from-red-900 to-red-600", accent: "text-red-700", chip: "bg-red-50 border-red-200", foot: "bg-red-50 text-red-800" },
+}
+
 function Result({ data }) {
   const { credential, holder, revokedReason } = data
   const status = STATUS[credential.status] || STATUS.pending
   const Icon = status.icon
   const holderName = `${holder.firstName} ${holder.lastName}`
-  const exams = credential.exams || []
   const showCertificate = credential.status === "verified" && credential.hasCertificate
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className={`bg-white rounded-lg shadow-sm overflow-hidden border-t-4 ${status.ring}`}>
@@ -110,52 +117,95 @@ function Result({ data }) {
           <p className="text-muted-foreground">{status.text}</p>
         </div>
       </div>
-      <div className={`p-6 md:p-8 grid gap-8 ${showCertificate ? "md:grid-cols-[minmax(0,1fr)_300px]" : ""}`}>
-        <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-5 content-start">
-          <Detail label="Awarded to"><span className="text-lg font-semibold text-espresso">{holderName}</span></Detail>
-          <Detail label="Course">{credential.qualification}</Detail>
-          {credential.awardedOn && <Detail label="Date awarded">{formatDate(credential.awardedOn)}</Detail>}
-          {credential.status === "verified" && credential.verifiedAt && <Detail label="Verified by Arobisca on">{formatDate(credential.verifiedAt)}</Detail>}
-          <Detail label="Credential ID"><span className="font-mono tracking-wider">{credential.credentialId}</span></Detail>
-          {revokedReason && <Detail label="Reason for revocation">{revokedReason}</Detail>}
-          {exams.length > 0 && (
-            <div className="sm:col-span-2">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Examinations</dt>
-              <dd>
-                <table className="w-full text-sm">
-                  <tbody>
-                    {exams.map((exam, index) => (
-                      <tr key={index} className="border-t border-border">
-                        <td className="py-2 pr-3">{exam.name}</td>
-                        {/* Older records carry exam names only; hide the empty columns. */}
-                        {exams.some(item => item.date) && <td className="py-2 pr-3 text-muted-foreground">{exam.date ? formatDate(exam.date) : ""}</td>}
-                        {exams.some(item => item.result) && <td className="py-2 font-medium">{exam.result || "—"}</td>}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </dd>
-            </div>
-          )}
+      <div className="p-4 md:p-8 space-y-8">
+        <IdCard credential={credential} holderName={holderName} revokedReason={revokedReason} />
+        <div className={`grid gap-6 ${showCertificate ? "md:grid-cols-[300px_minmax(0,1fr)] items-center" : ""}`}>
+          {showCertificate && <CertificateThumbnail credentialId={credential.credentialId} title={`${credential.qualification} · ${holderName}`} />}
           {holder.profileNumber && credential.status === "verified" && (
-            <div className="sm:col-span-2">
-              <Link to={`/alumni/${holder.profileNumber}`} className="inline-flex items-center gap-2 text-coffee font-medium hover:text-gold transition-colors">
-                <FiUser /> View {holder.firstName}'s alumni profile
-              </Link>
-            </div>
+            <Link to={`/alumni/${holder.profileNumber}`} className="inline-flex items-center gap-2 text-coffee font-medium hover:text-gold transition-colors">
+              <FiUser /> View {holder.firstName}'s alumni profile
+            </Link>
           )}
-        </dl>
-        {showCertificate && <CertificateThumbnail credentialId={credential.credentialId} title={`${credential.qualification} · ${holderName}`} />}
+        </div>
       </div>
     </motion.div>
   )
 }
 
-function Detail({ label, children }) {
+// The credential laid out like an ID card, with the certified ribbon when verified.
+function IdCard({ credential, holderName, revokedReason }) {
+  const tone = CARD_TONE[credential.status] || CARD_TONE.pending
+  const verified = credential.status === "verified"
+  const exams = credential.exams || []
+  const [qr, setQr] = useState({ url: null, image: "" })
+  useEffect(() => {
+    if (!verified || !credential.verifyUrl) return
+    QRCode.toDataURL(credential.verifyUrl, { margin: 1, width: 280, color: { dark: "#2a1a10" } })
+      .then(image => setQr({ url: credential.verifyUrl, image }))
+      .catch(() => {})
+  }, [verified, credential.verifyUrl])
+  const qrImage = qr.url === credential.verifyUrl ? qr.image : ""
+
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-white shadow-[0_18px_40px_-28px_rgba(42,26,16,0.55)]">
+      {verified && (
+        <span aria-hidden="true" className="pointer-events-none absolute top-[18px] -left-[34px] z-10 w-[130px] -rotate-45 bg-green py-1 text-center text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-white shadow">Certified</span>
+      )}
+      <div className={`flex flex-wrap items-center gap-3 bg-gradient-to-r ${tone.band} pl-14 pr-5 py-4 text-white`}>
+        <img src="/primary-logo.png" alt="" className="w-11 h-11 rounded-lg bg-white p-1 object-contain shrink-0" />
+        <div className="min-w-0">
+          <p className="font-semibold leading-tight">Arobisca Training Centre</p>
+          <p className="text-[10.5px] uppercase tracking-[0.2em] text-white/80">Alumni credential</p>
+        </div>
+        <span className="sm:ml-auto rounded-full border border-white/40 bg-white/10 px-3 py-1 font-mono text-xs tracking-wider">{credential.credentialId}</span>
+      </div>
+
+      <div className="grid gap-6 p-5 md:p-7 sm:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-start">
+        <div className="rounded-xl border-[3px] border-gold/40 overflow-hidden w-fit"><Avatar size={96} /></div>
+        <div className="min-w-0">
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Awarded to</p>
+          <h3 className="text-2xl md:text-3xl font-semibold text-espresso leading-tight">{holderName}</h3>
+          <p className={`mt-1 mb-4 font-semibold ${tone.accent}`}>{credential.qualification}</p>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-dashed border-border pt-4 text-sm">
+            {credential.awardedOn && <CardFact label="Date awarded">{formatDate(credential.awardedOn)}</CardFact>}
+            <CardFact label="Status"><span className={`font-semibold ${tone.accent}`}>{STATUS[credential.status]?.title || credential.status}</span></CardFact>
+            <CardFact label="Credential ID"><span className="font-mono tracking-wide">{credential.credentialId}</span></CardFact>
+            {verified && credential.verifiedAt && <CardFact label="Verified on">{formatDate(credential.verifiedAt)}</CardFact>}
+            {revokedReason && <div className="col-span-2"><CardFact label="Reason for revocation">{revokedReason}</CardFact></div>}
+          </dl>
+          {exams.length > 0 && (
+            <ul aria-label="Examinations" className="mt-4 flex flex-wrap gap-2">
+              {exams.map((exam, index) => (
+                <li key={index} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs ${tone.chip}`}>
+                  <strong className="font-semibold text-espresso">{exam.name}</strong>
+                  {exam.date && <span className="text-muted-foreground">{formatDate(exam.date, "short")}</span>}
+                  {exam.result && <em className={`not-italic font-bold ${tone.accent}`}>{exam.result}</em>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {qrImage && (
+          <div className="text-center w-fit">
+            <img src={qrImage} alt={`QR code linking to the verification page for ${credential.credentialId}`} className="w-32 h-32 rounded-xl border border-border bg-white p-1.5" />
+            <p className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.15em] text-muted-foreground">Scan to verify</p>
+          </div>
+        )}
+      </div>
+
+      <div className={`flex items-center gap-2 border-t border-border px-5 md:px-7 py-3 text-sm font-semibold ${tone.foot}`}>
+        <FiShield className="shrink-0" />
+        {verified ? `Verified by Arobisca Training Centre${credential.verifiedAt ? ` on ${formatDate(credential.verifiedAt)}` : ""}` : STATUS[credential.status]?.title}
+      </div>
+    </div>
+  )
+}
+
+function CardFact({ label, children }) {
   return (
     <div>
-      <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">{label}</dt>
-      <dd className="text-espresso">{children}</dd>
+      <dt className="text-[10.5px] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-0.5">{label}</dt>
+      <dd className="text-espresso font-medium">{children}</dd>
     </div>
   )
 }
