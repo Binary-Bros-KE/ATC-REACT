@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { motion } from "framer-motion"
-import { FiSearch, FiX, FiMapPin, FiBriefcase, FiChevronLeft, FiChevronRight, FiLoader, FiAward } from "react-icons/fi"
+import { FiSearch, FiX, FiMapPin, FiBriefcase, FiChevronLeft, FiChevronRight, FiLoader, FiAward, FiArrowRight } from "react-icons/fi"
 import { RegistryHeader, Avatar } from "./RegistryUi"
 import { ID_PATTERN, getRegistry, locationLabel } from "./registryApi"
 
@@ -132,8 +132,10 @@ export default function AlumniDirectoryPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {current.data.map((person, index) => (
                 <motion.div key={person.profileNumber} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(index, 8) * 0.04 }}>
-                  <Link to={`/alumni/${person.profileNumber}`} className="group h-full flex flex-col gap-4 bg-white rounded-lg shadow-sm p-5 border border-transparent hover:border-gold/60 hover:shadow-md transition-all">
-                    <div className="flex items-center gap-4 min-w-0">
+                  <Link to={`/alumni/${person.profileNumber}`} className="group relative overflow-hidden h-full flex flex-col gap-4 bg-white rounded-lg shadow-sm p-5 border border-transparent hover:border-gold/60 hover:shadow-md transition-all">
+                    {/* Everyone listed holds at least one verified course. */}
+                    <span aria-hidden="true" className="pointer-events-none absolute top-[13px] -left-[31px] z-10 w-28 -rotate-45 bg-green py-[3px] text-center text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-white shadow">Certified</span>
+                    <div className="flex items-center gap-4 min-w-0 pl-3">
                       <Avatar />
                       <div className="min-w-0">
                         <h3 className="text-lg font-semibold text-espresso group-hover:text-gold transition-colors truncate">{person.firstName} {person.lastName}</h3>
@@ -146,12 +148,16 @@ export default function AlumniDirectoryPage() {
                         {locationLabel(person.location) && <span className="inline-flex items-center gap-1.5"><FiMapPin className="text-gold-dark" />{locationLabel(person.location)}</span>}
                       </div>
                     )}
-                    <ul className="mt-auto pt-4 border-t border-dashed border-border space-y-1.5">
+                    <ul className="pt-4 border-t border-dashed border-border space-y-1.5">
                       {person.qualifications.slice(0, 3).map(item => (
                         <li key={item.credentialId} className="flex items-start gap-2 text-sm text-espresso"><FiAward className="text-green mt-0.5 shrink-0" />{item.qualification}</li>
                       ))}
                       {person.qualifications.length > 3 && <li className="text-sm text-muted-foreground pl-6">+{person.qualifications.length - 3} more</li>}
                     </ul>
+                    <span className="mt-auto" />
+                    <span className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-espresso text-white text-sm font-medium group-hover:bg-gold group-hover:text-espresso transition-colors">
+                      View Profile <FiArrowRight />
+                    </span>
                   </Link>
                 </motion.div>
               ))}
