@@ -71,7 +71,6 @@ export default function AlumniDirectoryPage() {
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="max-w-3xl mb-8">
             <h2 className="text-2xl md:text-3xl font-semibold text-espresso mb-2">Find an Arobisca graduate</h2>
-            <p className="text-muted-foreground">Browse baristas, roasters and mixologists trained at Arobisca Training Centre. Search by name, course or location. Every course listed has been verified by Arobisca.</p>
           </div>
 
           <form onSubmit={submit} role="search" className="bg-white rounded-lg shadow-sm p-5 md:p-6 grid gap-4 md:grid-cols-[1.4fr_1.2fr_1fr_1fr_auto] items-end">

@@ -39,8 +39,10 @@ export default function AlumniProfilePage() {
 
           {profile && (
             <div className="grid lg:grid-cols-[320px_minmax(0,1fr)] gap-6 items-start">
-              <aside className="bg-white rounded-lg shadow-sm p-6 space-y-5">
-                <Avatar size={96} />
+              <aside className="relative overflow-hidden bg-white rounded-lg shadow-sm p-6 space-y-5">
+                {/* Profiles are public only while they hold a verified course. */}
+                <span aria-hidden="true" className="pointer-events-none absolute top-[18px] -left-[34px] z-10 w-[130px] -rotate-45 bg-green py-1 text-center text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-white shadow">Certified</span>
+                <div className="pl-4"><Avatar size={96} /></div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-green mb-1">Arobisca Graduate</p>
                   <h2 className="text-2xl font-semibold text-espresso">{name}</h2>
