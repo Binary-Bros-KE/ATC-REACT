@@ -149,15 +149,11 @@ function IdCard({ credential, holderName, revokedReason }) {
   return (
     <div className={`relative overflow-hidden border border-border border-t-[3px] ${tone.rule} bg-white`}>
       {verified && (
-        <span aria-hidden="true" className="pointer-events-none absolute top-[18px] -left-[34px] z-10 w-[130px] -rotate-45 bg-green py-1 text-center text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-white shadow">Certified</span>
+        <span aria-hidden="true" className="pointer-events-none absolute top-[18px] -left-[34px] z-10 w-[130px] -rotate-45 bg-green py-1 text-center text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-white ring-2 ring-white">Certified</span>
       )}
-      <div className="flex flex-wrap items-center gap-3 pl-16 pr-5 py-4 border-b border-border">
-        <img src="/primary-logo.png" alt="Arobisca Training Centre" className="h-11 w-auto object-contain shrink-0" />
-        <div className="min-w-0">
-          <p className="font-semibold leading-tight text-espresso">Arobisca Training Centre</p>
-          <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Alumni credential</p>
-        </div>
-        <span className="sm:ml-auto font-mono text-sm font-semibold tracking-wider text-espresso">{credential.credentialId}</span>
+      <div className="flex flex-wrap items-center gap-3 pl-[70px] pr-5 py-4 bg-primary text-white">
+        <span className="text-[15px] font-bold uppercase tracking-[0.15em]">Alumni credential</span>
+        <span className="sm:ml-auto font-mono text-sm font-semibold tracking-wider">{credential.credentialId}</span>
       </div>
 
       <div className="grid gap-6 p-5 md:p-7 sm:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-start">
