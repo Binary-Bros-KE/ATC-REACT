@@ -95,11 +95,11 @@ export default function VerifyCertificatePage() {
   )
 }
 
-// Band colours for the ID card, by credential status.
+// Status accents for the ID card: a top rule and the status text only; the card stays flat and white.
 const CARD_TONE = {
-  verified: { band: "from-espresso to-coffee", accent: "text-gold-dark", chip: "bg-gold/10 border-gold/30", foot: "bg-gold/10 text-coffee" },
-  pending: { band: "from-amber-700 to-amber-500", accent: "text-amber-700", chip: "bg-amber-50 border-amber-200", foot: "bg-amber-50 text-amber-800" },
-  revoked: { band: "from-red-900 to-red-600", accent: "text-red-700", chip: "bg-red-50 border-red-200", foot: "bg-red-50 text-red-800" },
+  verified: { rule: "border-t-green", accent: "text-green" },
+  pending: { rule: "border-t-amber-600", accent: "text-amber-700" },
+  revoked: { rule: "border-t-red-600", accent: "text-red-700" },
 }
 
 function Result({ data }) {
@@ -147,26 +147,26 @@ function IdCard({ credential, holderName, revokedReason }) {
   const qrImage = qr.url === credential.verifyUrl ? qr.image : ""
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-white shadow-[0_18px_40px_-28px_rgba(42,26,16,0.55)]">
+    <div className={`relative overflow-hidden border border-border border-t-[3px] ${tone.rule} bg-white`}>
       {verified && (
         <span aria-hidden="true" className="pointer-events-none absolute top-[18px] -left-[34px] z-10 w-[130px] -rotate-45 bg-green py-1 text-center text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-white shadow">Certified</span>
       )}
-      <div className={`flex flex-wrap items-center gap-3 bg-gradient-to-r ${tone.band} pl-14 pr-5 py-4 text-white`}>
-        <img src="/primary-logo.png" alt="" className="w-11 h-11 rounded-lg bg-white p-1 object-contain shrink-0" />
+      <div className="flex flex-wrap items-center gap-3 pl-16 pr-5 py-4 border-b border-border">
+        <img src="/primary-logo.png" alt="Arobisca Training Centre" className="h-11 w-auto object-contain shrink-0" />
         <div className="min-w-0">
-          <p className="font-semibold leading-tight">Arobisca Training Centre</p>
-          <p className="text-[10.5px] uppercase tracking-[0.2em] text-white/80">Alumni credential</p>
+          <p className="font-semibold leading-tight text-espresso">Arobisca Training Centre</p>
+          <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Alumni credential</p>
         </div>
-        <span className="sm:ml-auto rounded-full border border-white/40 bg-white/10 px-3 py-1 font-mono text-xs tracking-wider">{credential.credentialId}</span>
+        <span className="sm:ml-auto font-mono text-sm font-semibold tracking-wider text-espresso">{credential.credentialId}</span>
       </div>
 
       <div className="grid gap-6 p-5 md:p-7 sm:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-start">
-        <div className="rounded-xl border-[3px] border-gold/40 overflow-hidden w-fit"><Avatar size={96} /></div>
+        <div className="w-fit"><Avatar size={96} /></div>
         <div className="min-w-0">
           <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Awarded to</p>
           <h3 className="text-2xl md:text-3xl font-semibold text-espresso leading-tight">{holderName}</h3>
-          <p className={`mt-1 mb-4 font-semibold ${tone.accent}`}>{credential.qualification}</p>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-dashed border-border pt-4 text-sm">
+          <p className="mt-1 mb-4 font-semibold text-coffee">{credential.qualification}</p>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border pt-4 text-sm">
             {credential.awardedOn && <CardFact label="Date awarded">{formatDate(credential.awardedOn)}</CardFact>}
             <CardFact label="Status"><span className={`font-semibold ${tone.accent}`}>{STATUS[credential.status]?.title || credential.status}</span></CardFact>
             <CardFact label="Credential ID"><span className="font-mono tracking-wide">{credential.credentialId}</span></CardFact>
@@ -176,10 +176,10 @@ function IdCard({ credential, holderName, revokedReason }) {
           {exams.length > 0 && (
             <ul aria-label="Examinations" className="mt-4 flex flex-wrap gap-2">
               {exams.map((exam, index) => (
-                <li key={index} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs ${tone.chip}`}>
+                <li key={index} className="inline-flex items-center gap-2 border border-border bg-secondary px-3 py-1 text-xs">
                   <strong className="font-semibold text-espresso">{exam.name}</strong>
                   {exam.date && <span className="text-muted-foreground">{formatDate(exam.date, "short")}</span>}
-                  {exam.result && <em className={`not-italic font-bold ${tone.accent}`}>{exam.result}</em>}
+                  {exam.result && <em className="not-italic font-bold text-espresso">{exam.result}</em>}
                 </li>
               ))}
             </ul>
@@ -187,14 +187,14 @@ function IdCard({ credential, holderName, revokedReason }) {
         </div>
         {qrImage && (
           <div className="text-center w-fit">
-            <img src={qrImage} alt={`QR code linking to the verification page for ${credential.credentialId}`} className="w-32 h-32 rounded-xl border border-border bg-white p-1.5" />
+            <img src={qrImage} alt={`QR code linking to the verification page for ${credential.credentialId}`} className="w-32 h-32 border border-border bg-white p-1" />
             <p className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.15em] text-muted-foreground">Scan to verify</p>
           </div>
         )}
       </div>
 
-      <div className={`flex items-center gap-2 border-t border-border px-5 md:px-7 py-3 text-sm font-semibold ${tone.foot}`}>
-        <FiShield className="shrink-0" />
+      <div className="flex items-center gap-2 border-t border-border bg-background px-5 md:px-7 py-3 text-sm font-semibold text-muted-foreground">
+        <FiShield className={`shrink-0 ${tone.accent}`} />
         {verified ? `Verified by Arobisca Training Centre${credential.verifiedAt ? ` on ${formatDate(credential.verifiedAt)}` : ""}` : STATUS[credential.status]?.title}
       </div>
     </div>
