@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { FiMenu, FiX, FiPhone, FiMail, FiMapPin, FiChevronDown } from "react-icons/fi"
+import { FiMenu, FiX, FiPhone, FiMail, FiMapPin, FiChevronDown, FiShield } from "react-icons/fi"
 import { Link } from "react-router-dom"
 import { AiFillInstagram } from "react-icons/ai";
 import { FaFacebookSquare } from "react-icons/fa";
@@ -89,8 +89,8 @@ export default function Navbar() {
             </a>
           </div>
           <div className="flex justify-between w-full pr-18">
-            <div className="flex items-center gap-6 text-sm ">
-              <span className="flex items-center gap-2">
+            <div className="flex items-center gap-6 text-sm mr-8">
+              <span className="hidden xl:flex items-center gap-2">
                 <FiMapPin className="" />
                 Muindi Mbigu Street, Nairobi
               </span>
@@ -98,12 +98,15 @@ export default function Navbar() {
                 <FiMail className="" />
                 info@arobiscatrainingcenter.co.ke
               </span>
+              <a href="tel:0781726674" className="flex items-center gap-2">
+                <FiPhone />
+                0781 726 674
+              </a>
             </div>
             <div className="flex items-center gap-6 text-sm">
               <a href="https://arobiscatrainingsms.com/" target="_blank">Portal</a>
               <a href="https://arobiscagroup.com/" target="_blank">Buy Coffee</a> |
-              <a href="/alumni">Alumni Directory</a> |
-              <a href="/verify">Verify Certificate</a>
+              <a href="/alumni">Alumni Directory</a>
             </div>
           </div>
         </div>
@@ -131,7 +134,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-8">
               {navLinks.map((link) => (
                 <div
                   key={link.name}
@@ -142,7 +145,7 @@ export default function Navbar() {
                   <Link
                     to={link.href}
                     target={link.target ? link.target : "_self"}
-                    className="flex items-center gap-1 text-coffee hover:text-gold transition-colors duration-300 text-sm uppercase tracking-wider font-medium"
+                    className="flex items-center gap-1 whitespace-nowrap text-coffee hover:text-gold transition-colors duration-300 text-sm uppercase tracking-wider font-medium"
                   >
                     {link.name}
                     {link.submenu && <FiChevronDown className="w-3 h-3" />}
@@ -175,14 +178,17 @@ export default function Navbar() {
             </div>
 
             {/* CTA & Contact */}
-            <div className="hidden lg:flex items-center gap-6">
-              <a href="tel:0781726674" className="flex items-center gap-2 text-coffee">
-                <FiPhone className="text-green" />
-                <span className="text-sm">0781 726 674</span>
-              </a>
+            <div className="hidden lg:flex items-center gap-3">
+              <Link
+                to="/verify"
+                className="inline-flex items-center gap-2 whitespace-nowrap bg-gold hover:bg-gold-dark text-espresso px-4 py-2.5 rounded-sm font-medium text-sm uppercase tracking-wider transition-all duration-300 hover:shadow-lg"
+              >
+                <FiShield />
+                Verify<span className="hidden xl:inline"> Certificate</span>
+              </Link>
               <Link
                 to="/apply-now"
-                className="bg-green hover:bg-green-light text-white text-bold px-6 py-2.5 rounded-sm font-medium text-sm uppercase tracking-wider transition-all duration-300 hover:shadow-lg"
+                className="whitespace-nowrap bg-green hover:bg-green-light text-white text-bold px-5 xl:px-6 py-2.5 rounded-sm font-medium text-sm uppercase tracking-wider transition-all duration-300 hover:shadow-lg"
               >
                 Apply Now
               </Link>
@@ -216,10 +222,18 @@ export default function Navbar() {
                     {link.name}
                   </Link>
                 ))}
-                <div className="pt-4 border-t border-border">
+                <div className="pt-4 border-t border-border space-y-3">
+                  <Link
+                    to="/verify"
+                    className="flex items-center justify-center gap-2 w-full bg-gold text-espresso text-center py-3 rounded-sm font-medium uppercase tracking-wider"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <FiShield />
+                    Verify Certificate
+                  </Link>
                   <Link
                     to="/apply-now"
-                    className="block w-full bg-gold text-espresso text-center py-3 rounded-sm font-medium uppercase tracking-wider"
+                    className="block w-full bg-green text-white text-center py-3 rounded-sm font-medium uppercase tracking-wider"
                     onClick={() => setIsOpen(false)}
                   >
                     Apply Now
