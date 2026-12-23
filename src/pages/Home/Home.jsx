@@ -4,6 +4,7 @@ import CoffeeTypesSection from './components/Coffeetypes'
 import AboutSection from './components/About'
 import CertificationSection from './components/Certification'
 import CertifyingBodies from '../../components/CertifyingBodies'
+import VerifyCertificateSection from './components/VerifyCertificate'
 import CoursesSection from './components/Courses'
 import FAQSection from './components/FAQ'
 import TestimonialsSection from './components/Testimonials'
@@ -18,6 +19,7 @@ export default function Home() {
             <CoffeeTypesSection />
             <CertificationSection />
             <CertifyingBodies />
+            <VerifyCertificateSection />
             <AboutSection />
             <CoursesSection />
             <CoffeeLabSection />
