@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { motion } from "framer-motion"
 import { FiSearch, FiX, FiMapPin, FiBriefcase, FiChevronLeft, FiChevronRight, FiLoader, FiAward, FiArrowRight } from "react-icons/fi"
 import { RegistryHeader, Avatar } from "./RegistryUi"
+import CertificateImage from "../../components/CertificateImage"
 import { ID_PATTERN, getRegistry, locationLabel } from "./registryApi"
 
 const FILTER_KEYS = ["q", "qualification", "county", "town"]
@@ -131,9 +132,14 @@ export default function AlumniDirectoryPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {current.data.map((person, index) => (
                 <motion.div key={person.profileNumber} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(index, 8) * 0.04 }}>
-                  <Link to={`/alumni/${person.profileNumber}`} className="group relative overflow-hidden h-full flex flex-col gap-4 bg-white rounded-lg shadow-sm p-5 border border-transparent hover:border-gold/60 hover:shadow-md transition-all">
+                  <Link to={`/alumni/${person.profileNumber}`} className="group relative overflow-hidden h-full flex flex-col gap-4 bg-white rounded-lg shadow-sm p-5 border border-transparent hover:border-gold/60 hover:shadow-md transition-all min-w-0">
                     {/* Everyone listed holds at least one verified course. */}
                     <span aria-hidden="true" className="pointer-events-none absolute top-[13px] -left-[31px] z-10 w-28 -rotate-45 bg-green py-[3px] text-center text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-white shadow">Certified</span>
+                    {person.qualifications.find(item => item.preview) && (
+                      <div className="-mx-5 -mt-5 mb-1 border-b border-border">
+                        <CertificateImage preview={person.qualifications.find(item => item.preview).preview} label={`${person.firstName} ${person.lastName}'s certificate`} />
+                      </div>
+                    )}
                     <div className="flex items-center gap-4 min-w-0 pl-3">
                       <Avatar />
                       <div className="min-w-0">

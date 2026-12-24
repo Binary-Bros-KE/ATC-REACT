@@ -120,7 +120,7 @@ function Result({ data }) {
       <div className="p-4 md:p-8 space-y-8">
         <IdCard credential={credential} holderName={holderName} revokedReason={revokedReason} />
         <div className={`grid gap-6 ${showCertificate ? "md:grid-cols-[300px_minmax(0,1fr)] items-center" : ""}`}>
-          {showCertificate && <CertificateThumbnail credentialId={credential.credentialId} title={`${credential.qualification} · ${holderName}`} />}
+          {showCertificate && <CertificateThumbnail credentialId={credential.credentialId} title={`${credential.qualification} · ${holderName}`} preview={credential.preview} />}
           {holder.profileNumber && credential.status === "verified" && (
             <Link to={`/alumni/${holder.profileNumber}`} className="inline-flex items-center gap-2 text-coffee font-medium hover:text-gold transition-colors">
               <FiUser /> View {holder.firstName}'s alumni profile

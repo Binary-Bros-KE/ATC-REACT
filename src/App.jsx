@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 
 import Home from './pages/Home/Home';
 import AboutPage from './pages/About/AboutPage';
@@ -21,6 +22,7 @@ import AlumniProfilePage from './pages/Alumni/AlumniProfilePage';
 export default function HomePage() {
   return (
     <Router>
+      <ScrollToTop />
       <Navbar />
       <Routes>
         <Route path='/' element={<Home />} />

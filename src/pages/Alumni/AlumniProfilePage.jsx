@@ -60,7 +60,7 @@ export default function AlumniProfilePage() {
                 <p className="text-xs text-muted-foreground border-t border-border pt-4">Employment, location and contact details are provided by the graduate. Courses are issued and verified by Arobisca Training Centre.</p>
               </aside>
 
-              <section className="bg-white rounded-lg shadow-sm overflow-hidden">
+              <section className="bg-white rounded-lg shadow-sm overflow-hidden min-w-0">
                 <h3 className="px-6 py-5 border-b border-border text-lg font-semibold text-espresso">Verified courses ({profile.qualifications.length})</h3>
                 {profile.qualifications.map(credential => <Course key={credential.credentialId} credential={credential} holder={name} />)}
               </section>
@@ -86,7 +86,7 @@ function Course({ credential, holder }) {
   const showDates = exams.some(exam => exam.date)
   const showResults = exams.some(exam => exam.result)
   return (
-    <article className="px-6 py-6 border-b border-border last:border-b-0 grid md:grid-cols-[minmax(0,1fr)_240px] gap-6 items-start">
+    <article className="px-4 sm:px-6 py-6 border-b border-border last:border-b-0 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_260px] gap-6 items-start min-w-0">
       <div className="space-y-3 min-w-0">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -113,7 +113,7 @@ function Course({ credential, holder }) {
           <Link to={`/verify/${credential.credentialId}`} className="inline-flex items-center gap-1.5 text-coffee hover:text-gold font-medium"><FiShield /> Verification page</Link>
         </div>
       </div>
-      {credential.hasCertificate && <CertificateThumbnail credentialId={credential.credentialId} title={`${credential.qualification} · ${holder}`} />}
+      {credential.preview && <CertificateThumbnail credentialId={credential.credentialId} title={`${credential.qualification} · ${holder}`} preview={credential.preview} />}
     </article>
   )
 }

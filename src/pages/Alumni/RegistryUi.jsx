@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
 import { Link, NavLink } from "react-router-dom"
 import { motion } from "framer-motion"
-import { FiChevronRight, FiSearch, FiShield, FiUser, FiEye } from "react-icons/fi"
-import PdfViewer, { PdfPreview } from "../../components/PdfViewer"
+import { FiChevronRight, FiSearch, FiShield, FiUser, FiEye, FiLoader } from "react-icons/fi"
+import PdfViewer from "../../components/PdfViewer"
+import CertificateImage from "../../components/CertificateImage"
 import { ALUMNI_LOGIN_URL, REGISTRY_URL } from "./registryApi"
 
 // Banner and section tabs shared by the alumni directory, profiles and verification.
@@ -58,31 +59,37 @@ export function Avatar({ size = 56 }) {
   )
 }
 
-// A verified credential's certificate: thumbnail plus an in-page viewer, no download.
-export function CertificateThumbnail({ credentialId, title }) {
+// A verified credential's certificate: drawn instantly from its preview, with the PDF
+// fetched only when someone opens it (in-page viewer, no download).
+export function CertificateThumbnail({ credentialId, title, preview }) {
   const [url, setUrl] = useState(null)
-  const [failed, setFailed] = useState(false)
-  const [viewing, setViewing] = useState(false)
+  const [state, setState] = useState("idle")
 
-  useEffect(() => {
-    let objectUrl
-    let cancelled = false
-    fetch(`${REGISTRY_URL}/verify/${encodeURIComponent(credentialId)}/certificate`)
-      .then(response => { if (!response.ok) throw new Error("unavailable"); return response.blob() })
-      .then(blob => { objectUrl = URL.createObjectURL(blob); if (!cancelled) setUrl(objectUrl) })
-      .catch(() => !cancelled && setFailed(true))
-    return () => { cancelled = true; if (objectUrl) URL.revokeObjectURL(objectUrl) }
-  }, [credentialId])
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url) }, [url])
 
-  if (failed) return null
+  const open = async () => {
+    if (url) return setState("viewing")
+    setState("loading")
+    try {
+      const response = await fetch(`${REGISTRY_URL}/verify/${encodeURIComponent(credentialId)}/certificate`)
+      if (!response.ok) throw new Error("unavailable")
+      setUrl(URL.createObjectURL(await response.blob()))
+      setState("viewing")
+    } catch {
+      setState("failed")
+    }
+  }
+
+  if (!preview) return null
   return (
-    <div className="w-full">
-      <PdfPreview source={url} onClick={url ? () => setViewing(true) : undefined} label={`View certificate ${credentialId}`} />
-      <button type="button" disabled={!url} onClick={() => setViewing(true)}
-        className="mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 border-2 border-coffee text-coffee text-sm font-medium rounded-lg hover:bg-coffee hover:text-white transition-colors disabled:opacity-50">
-        <FiEye /> View certificate
+    <div className="w-full min-w-0">
+      <CertificateImage preview={preview} onClick={open} label={`View certificate ${credentialId}`} />
+      <button type="button" disabled={state === "loading"} onClick={open}
+        className="mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 border-2 border-coffee text-coffee text-sm font-medium rounded-lg hover:bg-coffee hover:text-white transition-colors disabled:opacity-60">
+        {state === "loading" ? <><FiLoader className="animate-spin" /> Opening…</> : <><FiEye /> View certificate</>}
       </button>
-      {viewing && url && <PdfViewer source={url} title={title} fileName={`${credentialId}.pdf`} allowDownload={false} onClose={() => setViewing(false)} />}
+      {state === "failed" && <p className="mt-2 text-xs text-destructive text-center">The certificate couldn't be opened. Please try again.</p>}
+      {state === "viewing" && url && <PdfViewer source={url} title={title} fileName={`${credentialId}.pdf`} allowDownload={false} onClose={() => setState("idle")} />}
     </div>
   )
 }

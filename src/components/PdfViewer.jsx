@@ -20,8 +20,14 @@ const loadBytes = async (source) => {
   return source
 }
 
+// One worker for every document: starting a worker means fetching and parsing pdf.js's
+// 1.3 MB worker script, which made each certificate slow on phones. A worker passed in
+// like this is not terminated when a document is destroyed.
+let sharedWorker
+const pdfWorker = () => (sharedWorker ||= new pdfjsLib.PDFWorker())
+
 // pdf.js takes ownership of the buffer it is given, so it always gets a copy.
-const openDocument = async (source) => pdfjsLib.getDocument({ data: new Uint8Array((await loadBytes(source)).slice(0)) }).promise
+const openDocument = async (source) => pdfjsLib.getDocument({ data: new Uint8Array((await loadBytes(source)).slice(0)), worker: pdfWorker() }).promise
 
 // pdf.js refuses two renders on one canvas at once, and a resize or zoom can start a new
 // one before the last finishes; the newer render cancels the older.
