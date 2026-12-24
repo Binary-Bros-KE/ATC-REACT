@@ -2,6 +2,7 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import { FiShield, FiSearch, FiUsers, FiCheckCircle } from "react-icons/fi"
 import { Link, useNavigate } from "react-router-dom"
+import { verifyPath } from "../../Alumni/registryApi"
 
 // Home page call to action: check an Arobisca certificate by its credential ID.
 export default function VerifyCertificateSection() {
@@ -11,7 +12,7 @@ export default function VerifyCertificateSection() {
   const submit = (event) => {
     event.preventDefault()
     const id = credentialId.trim().toUpperCase()
-    navigate(id ? `/verify/${id}` : "/verify")
+    navigate(id ? verifyPath(id) : "/verify")
   }
 
   return (
@@ -28,7 +29,7 @@ export default function VerifyCertificateSection() {
             Verify an Arobisca <span className="italic text-gold">Certificate</span>
           </h2>
           <p className="text-white/75 mt-5 text-lg leading-relaxed max-w-xl">
-            Hiring one of our graduates? Confirm their certificate in seconds. Enter the credential ID printed on it, or scan its QR code.
+            Hiring one of our graduates? Confirm their certificate in seconds. Enter the admission number printed on it, or scan its QR code.
           </p>
           <ul className="mt-6 space-y-2 text-white/80">
             {["Results come straight from Arobisca's records", "Shows the graduate, course and award date", "Free, instant, no account needed"].map(item => (
@@ -40,9 +41,9 @@ export default function VerifyCertificateSection() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}
           className="bg-white rounded-lg p-6 md:p-8">
           <h3 className="text-xl font-semibold text-espresso mb-1">Check a certificate</h3>
-          <p className="text-muted-foreground text-sm mb-5">Credential IDs look like <span className="font-mono text-espresso">ARB-2026-7K3F9Q</span>.</p>
+          <p className="text-muted-foreground text-sm mb-5">The admission number is in the bottom-right corner, e.g. <span className="font-mono text-espresso">ATCAPR0126</span>.</p>
           <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3">
-            <input value={credentialId} onChange={event => setCredentialId(event.target.value)} placeholder="Enter credential ID" aria-label="Credential ID"
+            <input value={credentialId} onChange={event => setCredentialId(event.target.value)} placeholder="Enter admission number" aria-label="Admission number"
               className="flex-1 min-w-0 px-4 py-3 border border-border rounded-sm uppercase tracking-wider focus:outline-none focus:border-gold" />
             <button type="submit" className="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-espresso px-6 py-3 rounded-sm font-medium uppercase tracking-wider transition-colors">
               <FiSearch /> Verify

@@ -5,6 +5,9 @@ export const REGISTRY_URL = `${API_URL}/registry`
 // Alumni sign in (and edit their profile) on the SMS site.
 export const ALUMNI_LOGIN_URL = "https://arobiscatrainingsms.com/alumni/portal/login"
 export const ID_PATTERN = /^ARB-\d{4}-[A-Z0-9]{6}$/
+// What the verify page accepts: an admission number (printed on certificates) or a credential ID (QR codes).
+export const CERTIFICATE_REF = /^[A-Z0-9][A-Z0-9/-]{2,39}$/
+export const verifyPath = (reference) => `/verify/${encodeURIComponent(reference.trim().toUpperCase())}`
 
 export const getRegistry = async (path) => {
   const response = await fetch(`${REGISTRY_URL}${path}`)

@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom"
 import { motion } from "framer-motion"
 import { FiSearch, FiCheckCircle, FiClock, FiXCircle, FiAlertCircle, FiLoader, FiUser, FiShield } from "react-icons/fi"
 import { RegistryHeader, CertificateThumbnail, Avatar } from "../Alumni/RegistryUi"
-import { ID_PATTERN, REGISTRY_URL, formatDate } from "../Alumni/registryApi"
+import { CERTIFICATE_REF, REGISTRY_URL, formatDate, verifyPath } from "../Alumni/registryApi"
 
 const STATUS = {
   verified: { icon: FiCheckCircle, tone: "text-green", ring: "border-green", title: "Verified certificate", text: "This course was completed at Arobisca Training Centre and the certificate is valid." },
@@ -20,9 +20,9 @@ export default function VerifyCertificatePage() {
   // from the URL, so nothing is reset inside the effect.
   const [result, setResult] = useState({ id: null })
   const id = (credentialId || "").trim().toUpperCase()
-  const validId = ID_PATTERN.test(id)
+  const validId = CERTIFICATE_REF.test(id)
   const state = !id ? { status: "idle" }
-    : !validId ? { status: "error", message: "That doesn't look like an Arobisca credential ID. It should look like ARB-2026-7K3F9Q." }
+    : !validId ? { status: "error", message: "That doesn't look like an admission number. Enter it as printed on the certificate, e.g. ATCAPR0126." }
       : result.id === id ? result : { status: "loading" }
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function VerifyCertificatePage() {
       .then(async (response) => {
         const body = await response.json().catch(() => ({}))
         if (cancelled) return
-        if (!response.ok || !body.success) setResult({ id, status: "error", message: body.message || "No Arobisca certificate matches this ID. Check the ID and try again." })
+        if (!response.ok || !body.success) setResult({ id, status: "error", message: body.message || "No Arobisca certificate matches this admission number. Check it and try again." })
         else setResult({ id, status: "found", data: body.data })
       })
       .catch(() => !cancelled && setResult({ id, status: "error", message: "We couldn't reach the verification service. Please try again in a moment." }))
@@ -42,7 +42,7 @@ export default function VerifyCertificatePage() {
   const submit = (event) => {
     event.preventDefault()
     const typed = input.trim().toUpperCase()
-    if (typed) navigate(`/verify/${typed}`)
+    if (typed) navigate(verifyPath(typed))
   }
 
   return (
@@ -53,9 +53,9 @@ export default function VerifyCertificatePage() {
         <div className="max-w-4xl mx-auto px-4 md:px-6 space-y-8">
           <div className="bg-white rounded-lg shadow-sm p-6 md:p-8">
             <h2 className="text-2xl font-semibold text-espresso mb-2">Is this Arobisca certificate genuine?</h2>
-            <p className="text-muted-foreground mb-5">Enter the credential ID printed on the certificate, or scan its QR code.</p>
+            <p className="text-muted-foreground mb-5">Enter the admission number printed on the certificate, or scan its QR code.</p>
             <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3">
-              <input value={input} onChange={event => setInput(event.target.value)} placeholder="e.g. ARB-2026-7K3F9Q" aria-label="Credential ID"
+              <input value={input} onChange={event => setInput(event.target.value)} placeholder="e.g. ATCAPR0126" aria-label="Admission number"
                 className="flex-1 min-w-0 px-4 py-3 border border-border rounded-lg uppercase tracking-wider focus:outline-none focus:border-gold" />
               <button type="submit" className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gold text-espresso font-medium rounded-lg hover:bg-gold-dark transition-colors">
                 <FiSearch /> Verify
@@ -79,8 +79,8 @@ export default function VerifyCertificatePage() {
 
           <div className="grid md:grid-cols-3 gap-4">
             {[
-              ["1. Find the ID", "Every Arobisca certificate carries a unique credential ID such as ARB-2026-7K3F9Q, and a QR code."],
-              ["2. Check it here", "Enter the ID or scan the QR code. Results come directly from Arobisca's records."],
+              ["1. Find the number", "Every Arobisca certificate carries the holder's admission number, such as ATCAPR0126, and a QR code in the bottom-right corner."],
+              ["2. Check it here", "Enter the admission number or scan the QR code. Results come directly from Arobisca's records."],
               ["3. Compare details", "Confirm the name and course match the certificate you were given."],
             ].map(([title, text]) => (
               <div key={title} className="bg-white rounded-lg shadow-sm p-5">
@@ -153,7 +153,7 @@ function IdCard({ credential, holderName, revokedReason }) {
       )}
       <div className="flex flex-wrap items-center gap-3 pl-[70px] pr-5 py-4 bg-primary text-white">
         <span className="text-[15px] font-bold uppercase tracking-[0.15em]">Alumni credential</span>
-        <span className="sm:ml-auto font-mono text-sm font-semibold tracking-wider">{credential.credentialId}</span>
+        <span className="sm:ml-auto font-mono text-sm font-semibold tracking-wider">{credential.admissionNumber || credential.credentialId}</span>
       </div>
 
       <div className="grid gap-6 p-5 md:p-7 sm:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-start">
@@ -165,6 +165,7 @@ function IdCard({ credential, holderName, revokedReason }) {
           <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border pt-4 text-sm">
             {credential.awardedOn && <CardFact label="Date awarded">{formatDate(credential.awardedOn)}</CardFact>}
             <CardFact label="Status"><span className={`font-semibold ${tone.accent}`}>{STATUS[credential.status]?.title || credential.status}</span></CardFact>
+            {credential.admissionNumber && <CardFact label="Admission number"><span className="font-mono tracking-wide">{credential.admissionNumber}</span></CardFact>}
             <CardFact label="Credential ID"><span className="font-mono tracking-wide">{credential.credentialId}</span></CardFact>
             {verified && credential.verifiedAt && <CardFact label="Verified on">{formatDate(credential.verifiedAt)}</CardFact>}
             {revokedReason && <div className="col-span-2"><CardFact label="Reason for revocation">{revokedReason}</CardFact></div>}
