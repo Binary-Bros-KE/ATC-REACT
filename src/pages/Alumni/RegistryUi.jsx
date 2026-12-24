@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Link, NavLink } from "react-router-dom"
 import { motion } from "framer-motion"
-import { FiChevronRight, FiSearch, FiShield, FiUser, FiEye, FiLoader } from "react-icons/fi"
-import PdfViewer from "../../components/PdfViewer"
-import CertificateImage from "../../components/CertificateImage"
-import { ALUMNI_LOGIN_URL, REGISTRY_URL } from "./registryApi"
+import { FiChevronRight, FiSearch, FiShield, FiUser, FiEye } from "react-icons/fi"
+import CertificateImage, { CertificateLightbox } from "../../components/CertificateImage"
+import { ALUMNI_LOGIN_URL } from "./registryApi"
 
 // Banner and section tabs shared by the alumni directory, profiles and verification.
 export function RegistryHeader({ eyebrow, title, crumb }) {
@@ -59,37 +58,20 @@ export function Avatar({ size = 56 }) {
   )
 }
 
-// A verified credential's certificate: drawn instantly from its preview, with the PDF
-// fetched only when someone opens it (in-page viewer, no download).
+// A verified credential's certificate, drawn from its preview data. The public can view it
+// full screen but never receives the PDF: only its holder can download it (alumni portal).
 export function CertificateThumbnail({ credentialId, title, preview }) {
-  const [url, setUrl] = useState(null)
-  const [state, setState] = useState("idle")
-
-  useEffect(() => () => { if (url) URL.revokeObjectURL(url) }, [url])
-
-  const open = async () => {
-    if (url) return setState("viewing")
-    setState("loading")
-    try {
-      const response = await fetch(`${REGISTRY_URL}/verify/${encodeURIComponent(credentialId)}/certificate`)
-      if (!response.ok) throw new Error("unavailable")
-      setUrl(URL.createObjectURL(await response.blob()))
-      setState("viewing")
-    } catch {
-      setState("failed")
-    }
-  }
-
+  const [viewing, setViewing] = useState(false)
+  const close = useCallback(() => setViewing(false), [])
   if (!preview) return null
   return (
     <div className="w-full min-w-0">
-      <CertificateImage preview={preview} onClick={open} label={`View certificate ${credentialId}`} />
-      <button type="button" disabled={state === "loading"} onClick={open}
-        className="mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 border-2 border-coffee text-coffee text-sm font-medium rounded-lg hover:bg-coffee hover:text-white transition-colors disabled:opacity-60">
-        {state === "loading" ? <><FiLoader className="animate-spin" /> Opening…</> : <><FiEye /> View certificate</>}
+      <CertificateImage preview={preview} onClick={() => setViewing(true)} label={`View certificate ${credentialId}`} />
+      <button type="button" onClick={() => setViewing(true)}
+        className="mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 border-2 border-coffee text-coffee text-sm font-medium rounded-lg hover:bg-coffee hover:text-white transition-colors">
+        <FiEye /> View certificate
       </button>
-      {state === "failed" && <p className="mt-2 text-xs text-destructive text-center">The certificate couldn't be opened. Please try again.</p>}
-      {state === "viewing" && url && <PdfViewer source={url} title={title} fileName={`${credentialId}.pdf`} allowDownload={false} onClose={() => setState("idle")} />}
+      {viewing && <CertificateLightbox preview={preview} title={title} onClose={close} />}
     </div>
   )
 }
