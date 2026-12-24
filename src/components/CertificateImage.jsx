@@ -116,7 +116,7 @@ export function CertificateLightbox({ preview, title, onClose }) {
   // Fits the whole certificate on screen, landscape or portrait.
   const ratio = preview.width / preview.height
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={title} onClick={onClose} className="fixed inset-0 z-[1000] flex flex-col bg-[#111722]/95">
+    <div role="dialog" aria-modal="true" aria-label={title} onClick={onClose} className="fixed inset-0 z-[1000] flex flex-col bg-[#111722]">
       <div className="flex items-center gap-2 px-4 py-3 text-white">
         <strong className="flex-1 min-w-0 truncate text-sm">{title}</strong>
         <button type="button" aria-label="Close" onClick={onClose} className="inline-flex p-2 border border-white/20 hover:bg-white/10"><FiX size={18} /></button>
