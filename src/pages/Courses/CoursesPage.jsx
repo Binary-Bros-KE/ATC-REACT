@@ -10,7 +10,7 @@ export default function CoursesPage() {
   return (
     <main className="min-h-screen md:mt-30">
       {/* Hero Banner */}
-      <section className="relative h-[40vh] min-h-[300px] flex items-center justify-center bg-black overflow-hidden">
+      <section className="relative pt-24 pb-6 md:py-0 md:h-[40vh] md:min-h-[300px] flex items-center justify-center bg-black overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="/testimonials/background.jpg"
@@ -20,20 +20,20 @@ export default function CoursesPage() {
         </div>
         <div className="relative z-10 text-center px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-light text-white mb-4">
+            <h1 className="text-2xl md:text-6xl lg:text-7xl font-light text-white mb-1 md:mb-4">
               Our <span className="italic text-gold">Courses</span>
             </h1>
-            <p className="text-white text-lg max-w-2xl mx-auto">
+            <p className="text-white text-xs md:text-lg max-w-2xl mx-auto">
               Elevate your coffee expertise with our professional certification programs
             </p>
           </motion.div>
         </div>
 
         {/* Decorative corners */}
-        <div className="absolute top-4 left-4 w-16 h-16 border-l-2 border-t-2 border-gold/50" />
-        <div className="absolute top-4 right-4 w-16 h-16 border-r-2 border-t-2 border-gold/50" />
-        <div className="absolute bottom-4 left-4 w-16 h-16 border-l-2 border-b-2 border-gold/50" />
-        <div className="absolute bottom-4 right-4 w-16 h-16 border-r-2 border-b-2 border-gold/50" />
+        <div className="hidden md:block absolute top-4 left-4 w-16 h-16 border-l-2 border-t-2 border-gold/50" />
+        <div className="hidden md:block absolute top-4 right-4 w-16 h-16 border-r-2 border-t-2 border-gold/50" />
+        <div className="hidden md:block absolute bottom-4 left-4 w-16 h-16 border-l-2 border-b-2 border-gold/50" />
+        <div className="hidden md:block absolute bottom-4 right-4 w-16 h-16 border-r-2 border-b-2 border-gold/50" />
       </section>
 
 

@@ -25,7 +25,7 @@ export default function BlogDetailPage() {
   return (
     <div className="min-h-screen md:mt-30">
       {/* Page Banner */}
-      <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
+      <section className="relative pt-24 pb-6 md:py-0 md:h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-espresso-black/60"></div>
         <img
           src={blog.bannerImage || blog.coverImage}
@@ -37,7 +37,7 @@ export default function BlogDetailPage() {
             <span className="inline-block px-4 py-1 bg-gold text-white text-sm font-medium rounded-full mb-4">
               {blog.category}
             </span>
-            <h1 className="text-3xl lg:text-5xl text-white mb-6 leading-tight">{blog.title}</h1>
+            <h1 className="text-xl md:text-3xl lg:text-5xl text-white mb-2 md:mb-6 leading-tight">{blog.title}</h1>
             <div className="flex items-center justify-center gap-4 text-cream/90 text-sm flex-wrap">
               <Link href="/" className="text-white hover:text-gold transition-colors">
                 Home

@@ -29,7 +29,7 @@ export default function CourseDetailPage() {
   return (
     <main className="min-h-screen bg-secondary md:mt-10">
       {/* Hero Banner with Breadcrumb */}
-      <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center bg-black overflow-hidden">
+      <section className="relative pt-24 pb-6 md:py-0 md:h-[50vh] md:min-h-[400px] flex items-center justify-center bg-black overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={course.coverImage}
@@ -42,7 +42,7 @@ export default function CourseDetailPage() {
           <motion.nav
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex items-center justify-center gap-2 text-cream/70 text-sm mb-6"
+            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-cream/70 text-xs md:text-sm mb-2 md:mb-6"
           >
             <Link href="/" className="text-white hover:text-gold transition-colors">
               <FiHome className="w-4 h-4" />
@@ -59,7 +59,7 @@ export default function CourseDetailPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-medium text-gray-300 mb-4"
+            className="text-2xl md:text-5xl lg:text-6xl font-medium text-gray-300 mb-2 md:mb-4"
           >
             {course.fullTitle}
           </motion.h1>
@@ -69,7 +69,7 @@ export default function CourseDetailPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap items-center justify-center gap-6 text-cream/80"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 md:gap-6 text-xs md:text-base text-cream/80"
           >
             {course.online && (
               <div className="flex items-center gap-2 text-white">

@@ -16,8 +16,8 @@ export default function VerifyCertificateSection() {
 
   return (
     <section className="py-16 bg-espresso relative overflow-hidden">
-      <div className="absolute -left-10 -top-10 w-64 h-64 border-l-2 border-t-2 border-gold/30" aria-hidden="true" />
-      <div className="absolute -right-10 -bottom-10 w-64 h-64 border-r-2 border-b-2 border-gold/30" aria-hidden="true" />
+      <div className="hidden md:block absolute -left-10 -top-10 w-64 h-64 border-l-2 border-t-2 border-gold/30" aria-hidden="true" />
+      <div className="hidden md:block absolute -right-10 -bottom-10 w-64 h-64 border-r-2 border-b-2 border-gold/30" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-6 relative grid lg:grid-cols-2 gap-10 items-center">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>

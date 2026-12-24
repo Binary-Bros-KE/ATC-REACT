@@ -9,25 +9,25 @@ import { ALUMNI_LOGIN_URL, REGISTRY_URL } from "./registryApi"
 // Banner and section tabs shared by the alumni directory, profiles and verification.
 export function RegistryHeader({ eyebrow, title, crumb }) {
   useEffect(() => { document.title = `${crumb} | Arobisca Training Centre` }, [crumb])
-  const tab = ({ isActive }) => `inline-flex items-center gap-2 px-4 md:px-6 py-4 text-sm font-medium uppercase tracking-wider border-b-2 transition-colors ${isActive ? "border-gold text-espresso" : "border-transparent text-coffee/70 hover:text-gold"}`
+  const tab = ({ isActive }) => `inline-flex items-center gap-2 shrink-0 whitespace-nowrap px-3 md:px-6 py-2.5 md:py-4 text-[11px] md:text-sm font-medium uppercase tracking-wider border-b-2 transition-colors ${isActive ? "border-gold text-espresso" : "border-transparent text-coffee/70 hover:text-gold"}`
   return (
     <>
-      <section className="relative h-[42vh] min-h-[280px] flex items-center justify-center overflow-hidden">
+      <section className="relative pt-24 pb-6 md:py-0 md:h-[42vh] md:min-h-[280px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/about/coffee-beans-scattered-artistic.jpg')" }} />
         <div className="absolute inset-0 bg-black/60" />
-        <div className="absolute left-0 w-48 h-48 md:w-64 md:h-64 border-l-2 border-t-2 border-gold/80 m-6 md:m-8" />
-        <div className="absolute bottom-0 right-0 w-48 h-48 md:w-64 md:h-64 border-r-2 border-b-2 border-gold/80 m-6 md:m-8" />
+        <div className="hidden md:block absolute left-0 w-48 h-48 md:w-64 md:h-64 border-l-2 border-t-2 border-gold/80 m-6 md:m-8" />
+        <div className="hidden md:block absolute bottom-0 right-0 w-48 h-48 md:w-64 md:h-64 border-r-2 border-b-2 border-gold/80 m-6 md:m-8" />
         <div className="relative z-10 text-center px-4">
           <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-block text-gold font-medium tracking-[0.3em] uppercase text-sm mb-4">
+            className="inline-block text-gold font-medium tracking-[0.2em] md:tracking-[0.3em] uppercase text-[10px] md:text-sm mb-1 md:mb-4">
             {eyebrow}
           </motion.span>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl md:text-6xl text-white mb-6">
+            className="font-display text-2xl md:text-6xl text-white mb-2 md:mb-6">
             {title}
           </motion.h1>
           <motion.nav initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center gap-2">
+            className="flex items-center justify-center gap-2 text-xs md:text-base">
             <Link to="/" className="text-white hover:text-gold transition-colors">Home</Link>
             <FiChevronRight className="w-4 h-4 text-white" />
             <Link to="/alumni" className="text-white hover:text-gold transition-colors">Alumni</Link>

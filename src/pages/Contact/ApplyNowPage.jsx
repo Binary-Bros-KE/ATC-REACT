@@ -137,7 +137,7 @@ export default function ApplyNowPage() {
             )}
 
             {/* Page Banner - Keep as is */}
-            <section className="relative h-[50vh] min-h-[300px] flex items-center justify-center overflow-hidden">
+            <section className="relative pt-24 pb-6 md:py-0 md:h-[50vh] md:min-h-[300px] flex items-center justify-center overflow-hidden">
                 <div
                     className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                     style={{
@@ -145,14 +145,14 @@ export default function ApplyNowPage() {
                     }}
                 />
                 <div className="absolute inset-0 bg-black/60" />
-                <div className="absolute left-0 w-64 h-64 border-l-2 border-t-2 border-gold/80 m-8" />
-                <div className="absolute bottom-0 right-0 w-64 h-64 border-r-2 border-b-2 border-gold/80 m-8" />
+                <div className="hidden md:block absolute left-0 w-64 h-64 border-l-2 border-t-2 border-gold/80 m-8" />
+                <div className="hidden md:block absolute bottom-0 right-0 w-64 h-64 border-r-2 border-b-2 border-gold/80 m-8" />
                 <div className="relative z-10 text-center px-4">
                     <motion.span
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
-                        className="inline-block text-gold font-medium tracking-[0.3em] uppercase text-sm mb-4"
+                        className="inline-block text-gold font-medium tracking-[0.2em] md:tracking-[0.3em] uppercase text-[10px] md:text-sm mb-1 md:mb-4"
                     >
                         Begin Your Journey
                     </motion.span>
@@ -160,7 +160,7 @@ export default function ApplyNowPage() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="font-display text-5xl md:text-7xl text-white mb-6"
+                        className="font-display text-2xl md:text-7xl text-white mb-2 md:mb-6"
                     >
                         Enrollment
                     </motion.h1>
@@ -168,7 +168,7 @@ export default function ApplyNowPage() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="flex items-center justify-center gap-2 text-cream/70"
+                        className="flex items-center justify-center gap-2 text-cream/70 text-xs md:text-base"
                     >
                         <Link href="/" className="text-white hover:text-gold transition-colors">
                             Home
@@ -177,7 +177,7 @@ export default function ApplyNowPage() {
                         <span className="text-gold">Apply Now</span>
                     </motion.nav>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-cream to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 h-6 md:h-32 bg-gradient-to-t from-cream to-transparent" />
             </section>
 
             {/* Application Section */}
